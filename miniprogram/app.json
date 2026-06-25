@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/knowledge/index",
+    "pages/chat/index",
+    "pages/publish/index",
+    "pages/messages/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#F4F7FC",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#66748A",
+    "selectedColor": "#2F69D9",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/knowledge/index",
+        "text": "知识区"
+      },
+      {
+        "pagePath": "pages/chat/index",
+        "text": "闲聊"
+      },
+      {
+        "pagePath": "pages/publish/index",
+        "text": "发布"
+      },
+      {
+        "pagePath": "pages/messages/index",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

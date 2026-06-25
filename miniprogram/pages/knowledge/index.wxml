@@ -1,0 +1,194 @@
+<view class="page-shell">
+  <view class="safe-top"></view>
+
+  <view class="page-pad top-bar">
+    <view>
+      <view class="brand-title">校园互助</view>
+      <view class="brand-subtitle">本校经验与学习服务</view>
+    </view>
+    <view class="trust-chip">
+      <text class="trust-mark">校</text>
+      <text>校内内容</text>
+    </view>
+  </view>
+
+  <view class="sticky-search">
+    <view class="page-pad">
+      <view class="search-box">
+        <icon type="search" size="18" color="#65748A" />
+        <input
+          class="search-input"
+          value="{{keyword}}"
+          placeholder="搜索课程、资料或校园问题"
+          placeholder-class="search-placeholder"
+          confirm-type="search"
+          bindinput="onSearchInput"
+          bindconfirm="onSearchConfirm"
+        />
+        <icon
+          wx:if="{{keyword}}"
+          type="clear"
+          size="18"
+          color="#65748A"
+          bindtap="clearSearch"
+        />
+        <button class="search-action" bindtap="onSearchConfirm">搜索</button>
+      </view>
+
+      <view class="hot-strip">
+        <text class="hot-label">热点</text>
+        <swiper
+          class="hot-swiper"
+          vertical
+          autoplay
+          circular
+          interval="3200"
+          duration="280"
+          disable-touch
+        >
+          <swiper-item wx:for="{{hotTopics}}" wx:key="*this">
+            <view class="hot-item">{{item}}</view>
+          </swiper-item>
+        </swiper>
+        <text class="hot-arrow">›</text>
+      </view>
+
+      <scroll-view class="filter-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="filter-row">
+          <button
+            wx:for="{{filters}}"
+            wx:key="value"
+            class="filter-pill {{activeFilter === item.value ? 'is-active' : ''}}"
+            data-value="{{item.value}}"
+            bindtap="selectFilter"
+          >
+            {{item.label}}
+          </button>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="page-pad">
+    <view class="section-head">
+      <text class="section-title">校园服务入口</text>
+      <text class="section-link">按需求查找</text>
+    </view>
+
+    <view class="feature-grid surface">
+      <button
+        wx:for="{{features}}"
+        wx:key="id"
+        class="feature-item"
+        data-title="{{item.title}}"
+        bindtap="openFeature"
+      >
+        <view class="feature-glyph tone-{{item.tone}}">{{item.glyph}}</view>
+        <text class="feature-title">{{item.title}}</text>
+        <text class="feature-note">{{item.note}}</text>
+      </button>
+    </view>
+
+    <view class="role-banner">
+      <view class="role-copy">
+        <text class="role-title">有经验，也能帮助别人</text>
+        <text class="role-note">发布知识，或回答正在悬赏的问题</text>
+      </view>
+      <button class="role-action" bindtap="openFeature" data-title="创作者中心">
+        进入中心
+      </button>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">值得看的内容</text>
+      <text class="section-link">{{posts.length}} 条</text>
+    </view>
+
+    <view wx:if="{{posts.length}}" class="post-list">
+      <view
+        wx:for="{{posts}}"
+        wx:key="id"
+        class="knowledge-card {{item.answerState === 'settled' ? 'is-settled' : ''}}"
+      >
+        <view class="card-topline">
+          <view class="card-tags">
+            <text class="tag">{{item.tag}}</text>
+            <text wx:if="{{item.answerState === 'settled'}}" class="settled-tag">已结算</text>
+            <text wx:elif="{{item.answerState === 'unanswered'}}" class="pending-tag">等待回答</text>
+          </view>
+          <button class="more-button" data-id="{{item.id}}" bindtap="openMore">•••</button>
+        </view>
+
+        <view class="post-body">
+          <view class="post-copy">
+            <text class="post-title">{{item.title}}</text>
+            <text class="post-summary">{{item.summary}}</text>
+          </view>
+          <view class="post-thumb thumb-{{item.thumbnailTone}}">
+            <text>{{item.thumbGlyph}}</text>
+          </view>
+        </view>
+
+        <view class="author-row">
+          <text>{{item.author}}</text>
+          <text>{{item.views}} 次浏览</text>
+        </view>
+
+        <view wx:if="{{item.paid}}" class="unlock-row">
+          <view>
+            <text class="lock-glyph">锁</text>
+            <text class="unlock-text">付费内容，仅展示摘要</text>
+          </view>
+          <button class="unlock-button" data-id="{{item.id}}" bindtap="unlockPost">
+            {{item.price}} 元解锁
+          </button>
+        </view>
+
+        <view class="divider"></view>
+        <view class="action-row">
+          <button
+            class="card-action {{item.liked ? 'is-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="toggleLike"
+          >
+            <text class="action-glyph">赞</text>
+            <text>{{item.likes}}</text>
+          </button>
+          <button
+            class="card-action {{item.favorited ? 'is-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="toggleFavorite"
+          >
+            <text class="action-glyph">藏</text>
+            <text>{{item.favorited ? "已收藏" : "收藏"}}</text>
+          </button>
+          <button class="card-action" data-id="{{item.id}}" bindtap="addCoin">
+            <text class="action-glyph">币</text>
+            <text>{{item.coins}}</text>
+          </button>
+          <button class="card-action" data-id="{{item.id}}" open-type="share">
+            <text class="action-glyph">享</text>
+            <text>分享</text>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state surface">
+      <text class="empty-glyph">搜</text>
+      <text class="empty-title">没有找到相关内容</text>
+      <text class="empty-note">换一个关键词，或切换回答状态。</text>
+    </view>
+  </view>
+
+  <view wx:if="{{showAd}}" class="ad-backdrop">
+    <view class="ad-dialog">
+      <button class="ad-close" bindtap="closeAd">×</button>
+      <text class="ad-label">校园合作</text>
+      <text class="ad-title">新生资料领取处</text>
+      <text class="ad-copy">入学清单、快递地址和校园地图已更新。广告内容会始终明确标记。</text>
+      <button class="primary-button" bindtap="closeAd">查看资料入口</button>
+      <button class="ad-dismiss" bindtap="closeAd">暂时关闭</button>
+    </view>
+  </view>
+</view>

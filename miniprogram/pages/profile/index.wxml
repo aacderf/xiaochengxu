@@ -1,0 +1,71 @@
+<view class="page-shell profile-page">
+  <view class="profile-hero">
+    <view class="safe-top"></view>
+    <view class="page-pad profile-top">
+      <text class="profile-page-title">我的</text>
+      <button class="settings-button" data-title="设置" bindtap="openItem">设置</button>
+    </view>
+
+    <view class="page-pad user-row">
+      <view class="profile-avatar">校</view>
+      <view class="user-copy">
+        <view class="user-name-row">
+          <text class="user-name">校园互助体验用户</text>
+          <text class="verify-badge {{verified ? 'is-verified' : ''}}">
+            {{verified ? "已认证" : "未认证"}}
+          </text>
+        </view>
+        <text class="user-note">完善校内身份后可参与回答、接单和收益结算</text>
+      </view>
+    </view>
+
+    <view class="page-pad stats-row">
+      <view wx:for="{{stats}}" wx:key="label" class="stat-item">
+        <text class="stat-value">{{item.value}}</text>
+        <text class="stat-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="page-pad profile-content">
+    <view class="verification-card">
+      <view>
+        <text class="verification-title">
+          {{verified ? "校内认证 Demo 已开启" : "完成校内认证"}}
+        </text>
+        <text class="verification-note">
+          {{verified ? "正式版仍需人工或学校身份审核" : "提高内容可信度，开启回答和跑腿权限"}}
+        </text>
+      </view>
+      <button data-title="校内认证" bindtap="openItem">
+        {{verified ? "查看状态" : "去认证"}}
+      </button>
+    </view>
+
+    <view wx:for="{{groups}}" wx:key="title" class="profile-group">
+      <text class="group-title">{{item.title}}</text>
+      <view class="group-list surface">
+        <button
+          wx:for="{{item.items}}"
+          wx:for-item="entry"
+          wx:key="title"
+          class="profile-entry"
+          data-title="{{entry.title}}"
+          bindtap="openItem"
+        >
+          <view class="entry-glyph">{{entry.glyph}}</view>
+          <view class="entry-copy">
+            <text class="entry-title">{{entry.title}}</text>
+            <text class="entry-note">{{entry.note}}</text>
+          </view>
+          <text class="entry-arrow">›</text>
+        </button>
+      </view>
+    </view>
+
+    <view class="profile-footnote">
+      <text>校园互助 Demo 0.1</text>
+      <text>云端、支付与真实认证暂未启用</text>
+    </view>
+  </view>
+</view>

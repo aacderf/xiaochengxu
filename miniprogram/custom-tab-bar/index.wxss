@@ -1,0 +1,69 @@
+.tab-shell {
+  position: fixed;
+  z-index: 80;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: calc(116rpx + env(safe-area-inset-bottom));
+  padding: 12rpx 18rpx env(safe-area-inset-bottom);
+  background: #ffffff;
+  box-shadow: 0 -6rpx 16rpx rgba(29, 60, 110, 0.08);
+  pointer-events: auto;
+}
+
+.tab-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 88rpx;
+  color: #66748a;
+  font-size: 21rpx;
+}
+
+.tab-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52rpx;
+  height: 52rpx;
+  margin-bottom: 4rpx;
+  border: 2rpx solid #c7d3e4;
+  border-radius: 18rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.tab-item.is-active {
+  color: #2f69d9;
+}
+
+.tab-item.is-active .tab-glyph {
+  border-color: #2f69d9;
+  background: #e7efff;
+}
+
+.tab-item.is-publish {
+  transform: translateY(-20rpx);
+}
+
+.tab-item.is-publish .tab-glyph {
+  width: 92rpx;
+  height: 92rpx;
+  margin-bottom: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #2f69d9;
+  box-shadow: 0 8rpx 16rpx rgba(47, 105, 217, 0.24);
+  color: #ffffff;
+  font-size: 58rpx;
+  font-weight: 300;
+}
+
+.tab-item.is-publish .tab-label {
+  display: none;
+}

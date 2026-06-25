@@ -1,0 +1,246 @@
+<view class="page-shell publish-page">
+  <view class="safe-top"></view>
+
+  <view class="page-pad publish-top">
+    <button wx:if="{{mode !== 'select'}}" class="back-button" bindtap="backToSelect">‹</button>
+    <view class="publish-heading">
+      <text class="brand-title">
+        {{mode === "select" ? "发布中心" : mode === "creator" ? "创作者" : mode === "answerer" ? "回答者" : "提交回答"}}
+      </text>
+      <text class="brand-subtitle">
+        {{mode === "select" ? "选择身份后继续" : mode === "creator" ? "把经验整理成可信内容" : mode === "answerer" ? "回答你真正了解的问题" : "先给结论，再说明依据"}}
+      </text>
+    </view>
+    <view class="top-spacer"></view>
+  </view>
+
+  <view wx:if="{{mode === 'select'}}" class="page-pad role-select">
+    <button class="role-card creator-card" data-role="creator" bindtap="chooseRole">
+      <view class="role-symbol">创</view>
+      <view class="role-text">
+        <text class="role-name">我是创作者</text>
+        <text class="role-description">发布知识、提问、闲聊或跑腿需求</text>
+      </view>
+      <text class="role-arrow">›</text>
+    </button>
+
+    <button class="role-card answerer-card" data-role="answerer" bindtap="chooseRole">
+      <view class="role-symbol">答</view>
+      <view class="role-text">
+        <text class="role-name">我是回答者</text>
+        <text class="role-description">查看悬赏问题、提交回答和申请加价</text>
+      </view>
+      <text class="role-arrow">›</text>
+    </button>
+
+    <view class="role-guidance surface">
+      <text class="guidance-title">发布前需要知道</text>
+      <view class="guidance-row">
+        <text class="guidance-index">1</text>
+        <text>知识分享和回答需要说明来源与个人经验范围。</text>
+      </view>
+      <view class="guidance-row">
+        <text class="guidance-index">2</text>
+        <text>跑腿、收益与付费功能正式接入后需要校内认证。</text>
+      </view>
+      <view class="guidance-row">
+        <text class="guidance-index">3</text>
+        <text>违法、攻击、刷屏和引导私下交易的内容会被处理。</text>
+      </view>
+    </view>
+
+    <view class="center-links">
+      <button data-title="收益中心" bindtap="openPlaceholder">收益中心</button>
+      <button data-title="创作激励" bindtap="openPlaceholder">创作激励</button>
+      <button data-title="兑换中心" bindtap="openPlaceholder">兑换中心</button>
+      <button data-title="发布规则" bindtap="openPlaceholder">发布规则</button>
+    </view>
+  </view>
+
+  <view wx:elif="{{mode === 'creator'}}" class="page-pad creator-form">
+    <scroll-view class="kind-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="kind-row">
+        <button
+          wx:for="{{creatorKinds}}"
+          wx:key="value"
+          class="kind-card {{activeKind === item.value ? 'is-active' : ''}}"
+          data-kind="{{item.value}}"
+          bindtap="selectKind"
+        >
+          <text class="kind-label">{{item.label}}</text>
+          <text class="kind-note">{{item.note}}</text>
+        </button>
+      </view>
+    </scroll-view>
+
+    <view class="form-section surface">
+      <text class="field-label">选择标签</text>
+      <scroll-view class="tag-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="tag-row">
+          <button
+            wx:for="{{tags}}"
+            wx:key="*this"
+            class="form-tag {{activeTag === item ? 'is-active' : ''}}"
+            data-tag="{{item}}"
+            bindtap="selectTag"
+          >
+            {{item}}
+          </button>
+        </view>
+      </scroll-view>
+
+      <view class="field-block">
+        <text class="field-label">标题</text>
+        <input
+          class="field-input"
+          value="{{title}}"
+          maxlength="36"
+          placeholder="用一句话说明内容"
+          placeholder-class="field-placeholder"
+          data-field="title"
+          bindinput="updateField"
+        />
+        <text class="field-count">{{title.length}} / 36</text>
+      </view>
+
+      <view class="field-block">
+        <text class="field-label">正文</text>
+        <textarea
+          class="field-textarea"
+          value="{{body}}"
+          maxlength="2000"
+          auto-height
+          placeholder="写清楚背景、结论、依据和注意事项"
+          placeholder-class="field-placeholder"
+          data-field="body"
+          bindinput="updateField"
+        ></textarea>
+        <text class="field-count">{{body.length}} / 2000</text>
+      </view>
+
+      <text class="field-label">附件</text>
+      <view class="attachment-actions">
+        <button class="attachment-button" bindtap="chooseMedia">
+          <text class="attachment-glyph">图</text>
+          <text>图片或视频</text>
+        </button>
+        <button class="attachment-button" bindtap="chooseFile">
+          <text class="attachment-glyph">文</text>
+          <text>资料文件</text>
+        </button>
+      </view>
+
+      <view wx:if="{{attachments.length}}" class="attachment-list">
+        <view wx:for="{{attachments}}" wx:key="*this" class="attachment-chip">
+          <text>{{item}}</text>
+          <button data-index="{{index}}" bindtap="removeAttachment">×</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="publish-notice">
+      <text class="notice-mark">审</text>
+      <text>Demo 会保存本地草稿。正式版发布后先审核，再进入公开内容流。</text>
+    </view>
+    <button class="primary-button submit-button" bindtap="submitDraft">保存并提交审核</button>
+  </view>
+
+  <view wx:elif="{{mode === 'answerer'}}" class="page-pad answerer-panel">
+    <view class="answerer-summary">
+      <view class="summary-main">
+        <text class="summary-value">2</text>
+        <text class="summary-label">待回答</text>
+      </view>
+      <view class="summary-split"></view>
+      <view class="summary-item">
+        <text class="summary-small-value">1</text>
+        <text class="summary-label">已提交</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-small-value">0</text>
+        <text class="summary-label">待结算</text>
+      </view>
+    </view>
+
+    <view class="task-filters">
+      <button
+        class="{{taskFilter === 'open' ? 'is-active' : ''}}"
+        data-filter="open"
+        bindtap="selectTaskFilter"
+      >待回答</button>
+      <button
+        class="{{taskFilter === 'answered' ? 'is-active' : ''}}"
+        data-filter="answered"
+        bindtap="selectTaskFilter"
+      >已回答</button>
+      <button
+        class="{{taskFilter === 'all' ? 'is-active' : ''}}"
+        data-filter="all"
+        bindtap="selectTaskFilter"
+      >全部</button>
+    </view>
+
+    <view class="task-list">
+      <view wx:for="{{visibleTasks}}" wx:key="id" class="task-card surface">
+        <view class="task-head">
+          <text class="tag">{{item.tag}}</text>
+          <text class="task-deadline">{{item.deadline}}</text>
+        </view>
+        <text class="task-title">{{item.title}}</text>
+        <view class="task-footer">
+          <view>
+            <text class="reward-label">赏金</text>
+            <text class="reward-value">¥ {{item.reward}}</text>
+          </view>
+          <view class="task-actions">
+            <button
+              wx:if="{{item.state === 'open'}}"
+              class="raise-button {{item.requestedRaise ? 'is-pending' : ''}}"
+              data-id="{{item.id}}"
+              bindtap="requestRaise"
+            >
+              {{item.requestedRaise ? "等待加价" : "申请加价"}}
+            </button>
+            <button
+              wx:if="{{item.state === 'open'}}"
+              class="answer-button"
+              data-id="{{item.id}}"
+              bindtap="openAnswer"
+            >去回答</button>
+            <text wx:else class="submitted-state">已提交审核</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="page-pad answer-form">
+    <view class="question-context surface">
+      <view class="task-head">
+        <text class="tag">{{selectedTask.tag}}</text>
+        <text class="reward-value">¥ {{selectedTask.reward}}</text>
+      </view>
+      <text class="context-title">{{selectedTask.title}}</text>
+    </view>
+
+    <view class="form-section surface">
+      <text class="field-label">你的回答</text>
+      <textarea
+        class="answer-textarea"
+        value="{{answerText}}"
+        maxlength="3000"
+        auto-height
+        placeholder="先给出明确结论，再说明步骤、依据和适用范围"
+        placeholder-class="field-placeholder"
+        data-field="answerText"
+        bindinput="updateField"
+      ></textarea>
+      <text class="field-count">{{answerText.length}} / 3000</text>
+    </view>
+
+    <view class="answer-checklist">
+      <text>提交即确认：内容为本人经验或已注明来源，不包含联系方式与违规交易引导。</text>
+    </view>
+    <button class="primary-button submit-button" bindtap="submitAnswer">提交回答审核</button>
+  </view>
+</view>

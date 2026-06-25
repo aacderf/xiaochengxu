@@ -1,0 +1,59 @@
+<view class="page-shell">
+  <view class="safe-top"></view>
+
+  <view class="page-pad top-bar">
+    <view>
+      <view class="brand-title">消息</view>
+      <view class="brand-subtitle">评论、赞赏与关注动态</view>
+    </view>
+    <button class="read-all" bindtap="markAllRead">全部已读</button>
+  </view>
+
+  <view class="page-pad message-tabs">
+    <button
+      wx:for="{{tabs}}"
+      wx:key="id"
+      class="message-tab {{activeTab === item.id ? 'is-active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="selectTab"
+    >
+      <view class="message-glyph">{{item.glyph}}</view>
+      <text class="message-label">{{item.label}}</text>
+      <text wx:if="{{item.count}}" class="message-count">{{item.count}}</text>
+    </button>
+  </view>
+
+  <view class="page-pad">
+    <view class="message-section-head">
+      <text>动态列表</text>
+      <text class="message-hint">重要通知将保留在这里</text>
+    </view>
+
+    <view wx:if="{{visibleMessages.length}}" class="message-list">
+      <view wx:for="{{visibleMessages}}" wx:key="id" class="message-card surface">
+        <view class="message-status">
+          <view class="status-dot {{item.unread ? 'is-unread' : ''}}"></view>
+        </view>
+        <view class="message-copy">
+          <text class="message-title">{{item.title}}</text>
+          <text class="message-body">{{item.body}}</text>
+          <text class="message-time">{{item.time}}</text>
+        </view>
+        <text class="message-arrow">›</text>
+      </view>
+    </view>
+
+    <view wx:else class="message-empty surface">
+      <text class="empty-glyph">
+        {{activeTab === "follow" ? "关" : activeTab === "like" ? "赞" : "评"}}
+      </text>
+      <text class="empty-title">暂时没有新动态</text>
+      <text class="empty-note">后续发生的互动会集中显示在这里。</text>
+    </view>
+
+    <view class="message-notice">
+      <text class="notice-title">Demo 范围说明</text>
+      <text class="notice-body">正式版将接入订阅消息、订单状态、审核结果和接单提醒。本页暂时使用本地示例数据。</text>
+    </view>
+  </view>
+</view>

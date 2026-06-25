@@ -1,0 +1,15 @@
+{
+  "name": "campus-mutual-aid-miniprogram",
+  "version": "0.1.0",
+  "private": true,
+  "description": "校园互助微信小程序 Demo",
+  "packageManager": "pnpm@11.7.0",
+  "scripts": {
+    "validate": "node scripts/validate-project.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit && node scripts/validate-project.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

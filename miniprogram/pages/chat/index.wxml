@@ -1,0 +1,161 @@
+<view class="page-shell">
+  <view class="safe-top"></view>
+
+  <view class="page-pad top-bar">
+    <view>
+      <view class="brand-title">闲聊区</view>
+      <view class="brand-subtitle">校园日常、搭子与互助信息</view>
+    </view>
+    <button class="publish-shortcut" bindtap="goPublish">发布内容</button>
+  </view>
+
+  <view class="sticky-chat-nav">
+    <view class="page-pad">
+      <view class="search-box">
+        <icon type="search" size="18" color="#65748A" />
+        <input
+          class="search-input"
+          value="{{keyword}}"
+          placeholder="搜索帖子、标签或跑腿信息"
+          placeholder-class="search-placeholder"
+          confirm-type="search"
+          bindinput="onSearchInput"
+          bindconfirm="onSearchConfirm"
+        />
+        <icon
+          wx:if="{{keyword}}"
+          type="clear"
+          size="18"
+          color="#65748A"
+          bindtap="clearSearch"
+        />
+      </view>
+
+      <view class="topic-strip">
+        <text class="topic-badge">新</text>
+        <swiper class="topic-swiper" vertical autoplay circular interval="3000" duration="260">
+          <swiper-item wx:for="{{newTopics}}" wx:key="*this">
+            <view class="topic-item">{{item}}</view>
+          </swiper-item>
+        </swiper>
+      </view>
+
+      <scroll-view class="category-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="category-row">
+          <button
+            wx:for="{{categories}}"
+            wx:key="*this"
+            class="category-item {{activeCategory === item ? 'is-active' : ''}}"
+            data-category="{{item}}"
+            bindtap="selectCategory"
+          >
+            {{item}}
+          </button>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="page-pad chat-feed">
+    <view
+      wx:for="{{posts}}"
+      wx:key="id"
+      class="chat-card {{item.type === 'ad' ? 'is-ad' : ''}} {{item.type === 'errand' ? 'is-errand' : ''}}"
+    >
+      <view class="chat-head">
+        <view class="author-block">
+          <view class="avatar avatar-{{item.type}}">{{item.avatar}}</view>
+          <view class="author-copy">
+            <view class="author-line">
+              <text class="author-name">{{item.author}}</text>
+              <text wx:if="{{item.type === 'ad'}}" class="ad-badge">广告</text>
+              <text wx:elif="{{item.type === 'errand'}}" class="errand-badge">实名订单</text>
+            </view>
+            <text class="post-time">{{item.time}}</text>
+          </view>
+        </view>
+        <button class="more-button" data-type="{{item.type}}" bindtap="openMore">•••</button>
+      </view>
+
+      <text class="chat-title">{{item.title}}</text>
+      <text class="chat-body">{{item.body}}</text>
+
+      <view wx:if="{{item.imageTones && item.imageTones.length}}" class="image-grid image-count-{{item.imageTones.length}}">
+        <view
+          wx:for="{{item.imageTones}}"
+          wx:for-item="tone"
+          wx:key="*this"
+          class="photo-placeholder photo-{{tone}}"
+        >
+          <text>{{item.category}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{item.type === 'errand'}}" class="route-box">
+        <view class="route-row">
+          <text class="route-dot">取</text>
+          <text>{{item.from}}</text>
+        </view>
+        <view class="route-line"></view>
+        <view class="route-row">
+          <text class="route-dot is-destination">送</text>
+          <text>{{item.to}}</text>
+        </view>
+        <view class="errand-footer">
+          <view>
+            <text class="fee-label">到手</text>
+            <text class="fee-value">¥ {{item.fee}}</text>
+          </view>
+          <button
+            class="take-button {{item.status === '已模拟接单' ? 'is-taken' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="takeErrand"
+          >
+            {{item.status}}
+          </button>
+        </view>
+      </view>
+
+      <view class="chat-meta">
+        <text class="chat-category">{{item.category}}</text>
+        <text wx:if="{{item.type === 'ad'}}">商业内容请谨慎核实</text>
+        <text wx:else>校内公开内容</text>
+      </view>
+
+      <view class="divider"></view>
+      <view class="chat-actions">
+        <button
+          class="chat-action {{item.liked ? 'is-active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="toggleLike"
+        >
+          <text>赞</text>
+          <text>{{item.likes}}</text>
+        </button>
+        <button class="chat-action" bindtap="openComments">
+          <text>评</text>
+          <text>{{item.comments}}</text>
+        </button>
+        <button
+          class="chat-action {{item.favorited ? 'is-active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="toggleFavorite"
+        >
+          <text>藏</text>
+          <text>{{item.favorited ? "已收藏" : "收藏"}}</text>
+        </button>
+        <button class="chat-action" data-id="{{item.id}}" open-type="share">
+          <text>享</text>
+          <text>分享</text>
+        </button>
+      </view>
+    </view>
+
+    <view wx:if="{{!posts.length}}" class="empty-chat surface">
+      <text class="empty-mark">聊</text>
+      <text class="empty-title">这里暂时没有内容</text>
+      <text class="empty-note">切换分类，或发布第一条校园动态。</text>
+      <button class="primary-button empty-action" bindtap="goPublish">发布内容</button>
+    </view>
+  </view>
+</view>

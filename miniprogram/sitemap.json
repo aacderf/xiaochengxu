@@ -1,0 +1,9 @@
+{
+  "desc": "校园互助 Demo 页面索引",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}
