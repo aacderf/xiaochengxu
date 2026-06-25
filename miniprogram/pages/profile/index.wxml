@@ -3,7 +3,7 @@
     <view class="safe-top"></view>
     <view class="page-pad profile-top">
       <text class="profile-page-title">我的</text>
-      <button class="settings-button" data-title="设置" bindtap="openItem">设置</button>
+      <button class="settings-button" data-id="about" bindtap="openService">设置</button>
     </view>
 
     <view class="page-pad user-row">
@@ -12,10 +12,13 @@
         <view class="user-name-row">
           <text class="user-name">校园互助体验用户</text>
           <text class="verify-badge {{verified ? 'is-verified' : ''}}">
-            {{verified ? "已认证" : "未认证"}}
+            {{verified ? "校内已认证" : "未认证"}}
           </text>
         </view>
-        <text class="user-note">完善校内身份后可参与回答、接单和收益结算</text>
+        <text class="user-note">电子信息学院 · 2024 级</text>
+        <button class="profile-link" bindtap="completeVerification">
+          {{verified ? "查看身份状态 ›" : "完成校内认证 ›"}}
+        </button>
       </view>
     </view>
 
@@ -28,44 +31,98 @@
   </view>
 
   <view class="page-pad profile-content">
-    <view class="verification-card">
+    <button class="wallet-card" bindtap="openWallet">
       <view>
-        <text class="verification-title">
-          {{verified ? "校内认证 Demo 已开启" : "完成校内认证"}}
-        </text>
-        <text class="verification-note">
-          {{verified ? "正式版仍需人工或学校身份审核" : "提高内容可信度，开启回答和跑腿权限"}}
-        </text>
+        <text class="wallet-label">我的收益</text>
+        <view class="wallet-value-line">
+          <text class="wallet-unit">¥</text>
+          <text class="wallet-value">{{balance}}</text>
+        </view>
       </view>
-      <button data-title="校内认证" bindtap="openItem">
-        {{verified ? "查看状态" : "去认证"}}
-      </button>
+      <view class="wallet-side">
+        <text>待结算 ¥{{pendingIncome}}</text>
+        <text class="wallet-link">查看收益明细 ›</text>
+      </view>
+    </button>
+
+    <view class="order-panel surface">
+      <view class="panel-heading">
+        <text class="panel-title">内容与订单</text>
+        <button data-id="orders" bindtap="openOrderAction">全部订单 ›</button>
+      </view>
+      <view class="order-grid">
+        <button
+          wx:for="{{orderActions}}"
+          wx:key="id"
+          class="order-action"
+          data-id="{{item.id}}"
+          bindtap="openOrderAction"
+        >
+          <view class="order-glyph">
+            <text>{{item.glyph}}</text>
+            <text wx:if="{{item.count}}" class="order-count">{{item.count}}</text>
+          </view>
+          <text>{{item.title}}</text>
+        </button>
+      </view>
     </view>
 
-    <view wx:for="{{groups}}" wx:key="title" class="profile-group">
-      <text class="group-title">{{item.title}}</text>
-      <view class="group-list surface">
+    <view class="creator-panel">
+      <view class="creator-heading">
+        <view>
+          <text class="creator-title">创作者中心</text>
+          <text class="creator-note">管理收益、草稿和发布规范</text>
+        </view>
+        <text class="creator-level">成长值 68</text>
+      </view>
+      <view class="creator-tools">
         <button
-          wx:for="{{item.items}}"
-          wx:for-item="entry"
-          wx:key="title"
-          class="profile-entry"
-          data-title="{{entry.title}}"
-          bindtap="openItem"
+          wx:for="{{creatorTools}}"
+          wx:key="id"
+          class="creator-tool"
+          data-id="{{item.id}}"
+          bindtap="openTool"
         >
-          <view class="entry-glyph">{{entry.glyph}}</view>
-          <view class="entry-copy">
-            <text class="entry-title">{{entry.title}}</text>
-            <text class="entry-note">{{entry.note}}</text>
+          <view class="tool-glyph">{{item.glyph}}</view>
+          <view class="tool-copy">
+            <text class="tool-title">{{item.title}}</text>
+            <text class="tool-note">{{item.note}}</text>
           </view>
           <text class="entry-arrow">›</text>
         </button>
       </view>
     </view>
 
+    <view wx:for="{{serviceGroups}}" wx:key="title" class="profile-group">
+      <text class="group-title">{{item.title}}</text>
+      <view class="group-list surface">
+        <button
+          wx:for="{{item.items}}"
+          wx:for-item="entry"
+          wx:key="id"
+          class="profile-entry"
+          data-id="{{entry.id}}"
+          bindtap="openService"
+        >
+          <view class="entry-glyph">{{entry.glyph}}</view>
+          <view class="entry-copy">
+            <text class="entry-title">{{entry.title}}</text>
+            <text class="entry-note">
+              {{entry.id === "verification" && verified ? "已完成 Demo 校内认证" : entry.id === "runner" && runnerStatus === "reviewing" ? "申请审核中" : entry.id === "notifications" && pushEnabled ? "订单、审核和互动提醒已开启" : entry.note}}
+            </text>
+          </view>
+          <text
+            wx:if="{{entry.id === 'notifications'}}"
+            class="switch-control {{pushEnabled ? 'is-on' : ''}}"
+          ><text></text></text>
+          <text wx:else class="entry-arrow">›</text>
+        </button>
+      </view>
+    </view>
+
     <view class="profile-footnote">
-      <text>校园互助 Demo 0.1</text>
-      <text>云端、支付与真实认证暂未启用</text>
+      <text>校园互助 Demo 0.2</text>
+      <text>支付、提现和真实认证尚未启用</text>
     </view>
   </view>
 </view>

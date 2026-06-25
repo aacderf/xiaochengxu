@@ -148,10 +148,3 @@ button::after {
   height: 1rpx;
   background: var(--line);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 1ms !important;
-    transition-duration: 1ms !important;
-  }
-}

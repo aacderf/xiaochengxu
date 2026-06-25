@@ -1,59 +1,94 @@
-<view class="page-shell">
+<view class="page-shell message-page">
   <view class="safe-top"></view>
 
-  <view class="page-pad top-bar">
+  <view class="page-pad message-header">
     <view>
       <view class="brand-title">消息</view>
-      <view class="brand-subtitle">评论、赞赏与关注动态</view>
+      <view class="brand-subtitle">
+        {{unreadCount ? unreadCount + " 条消息需要处理" : "所有消息都已处理"}}
+      </view>
     </view>
     <button class="read-all" bindtap="markAllRead">全部已读</button>
   </view>
 
-  <view class="page-pad message-tabs">
-    <button
-      wx:for="{{tabs}}"
-      wx:key="id"
-      class="message-tab {{activeTab === item.id ? 'is-active' : ''}}"
-      data-id="{{item.id}}"
-      bindtap="selectTab"
-    >
-      <view class="message-glyph">{{item.glyph}}</view>
-      <text class="message-label">{{item.label}}</text>
-      <text wx:if="{{item.count}}" class="message-count">{{item.count}}</text>
-    </button>
+  <view class="page-pad">
+    <view class="push-banner {{pushEnabled ? 'is-enabled' : ''}}">
+      <view class="push-glyph">铃</view>
+      <view class="push-copy">
+        <text class="push-title">{{pushEnabled ? "重要提醒已开启" : "及时接收订单和审核结果"}}</text>
+        <text class="push-note">正式版会调用微信订阅消息，本地先保存偏好。</text>
+      </view>
+      <button bindtap="togglePush">{{pushEnabled ? "关闭" : "开启"}}</button>
+    </view>
+
+    <view class="shortcut-grid">
+      <button
+        wx:for="{{shortcuts}}"
+        wx:key="id"
+        class="shortcut-item"
+        data-id="{{item.id}}"
+        bindtap="openShortcut"
+      >
+        <view class="shortcut-glyph tone-{{item.tone}}">
+          <text>{{item.glyph}}</text>
+          <text wx:if="{{item.count}}" class="shortcut-count">{{item.count}}</text>
+        </view>
+        <text class="shortcut-label">{{item.label}}</text>
+      </button>
+    </view>
   </view>
 
-  <view class="page-pad">
-    <view class="message-section-head">
-      <text>动态列表</text>
-      <text class="message-hint">重要通知将保留在这里</text>
+  <view class="message-sticky">
+    <scroll-view class="filter-scroll page-pad" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="filter-row">
+        <button
+          wx:for="{{filters}}"
+          wx:key="id"
+          class="filter-pill {{activeFilter === item.id ? 'is-active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="selectFilter"
+        >
+          {{item.label}}
+        </button>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="page-pad message-content">
+    <view class="list-heading">
+      <text>最近消息</text>
+      <text>{{visibleMessages.length}} 条</text>
     </view>
 
     <view wx:if="{{visibleMessages.length}}" class="message-list">
-      <view wx:for="{{visibleMessages}}" wx:key="id" class="message-card surface">
-        <view class="message-status">
-          <view class="status-dot {{item.unread ? 'is-unread' : ''}}"></view>
+      <view
+        wx:for="{{visibleMessages}}"
+        wx:key="id"
+        class="message-row {{item.unread ? 'is-unread' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="openMessage"
+      >
+        <view class="row-glyph kind-{{item.kind}}">{{item.glyph}}</view>
+        <view class="row-copy">
+          <view class="row-title-line">
+            <text class="row-title">{{item.title}}</text>
+            <text class="row-time">{{item.time}}</text>
+          </view>
+          <text class="row-body">{{item.body}}</text>
+          <text wx:if="{{item.actionLabel}}" class="row-action-label">{{item.actionLabel}} ›</text>
         </view>
-        <view class="message-copy">
-          <text class="message-title">{{item.title}}</text>
-          <text class="message-body">{{item.body}}</text>
-          <text class="message-time">{{item.time}}</text>
-        </view>
-        <text class="message-arrow">›</text>
+        <button
+          class="row-more"
+          data-id="{{item.id}}"
+          catchtap="manageMessage"
+        >•••</button>
       </view>
     </view>
 
     <view wx:else class="message-empty surface">
-      <text class="empty-glyph">
-        {{activeTab === "follow" ? "关" : activeTab === "like" ? "赞" : "评"}}
-      </text>
-      <text class="empty-title">暂时没有新动态</text>
-      <text class="empty-note">后续发生的互动会集中显示在这里。</text>
-    </view>
-
-    <view class="message-notice">
-      <text class="notice-title">Demo 范围说明</text>
-      <text class="notice-body">正式版将接入订阅消息、订单状态、审核结果和接单提醒。本页暂时使用本地示例数据。</text>
+      <text class="empty-glyph">信</text>
+      <text class="empty-title">这个分类没有新消息</text>
+      <text class="empty-note">订单、互动和审核结果会按时间集中显示。</text>
     </view>
   </view>
 </view>
